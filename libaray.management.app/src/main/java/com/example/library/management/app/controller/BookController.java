@@ -44,6 +44,15 @@ public class BookController {
     Bookrepo repo;
     @Autowired
     Accrepo Arepo;
+    @Autowired
+    Check ch;
+    @PreAuthorize("hasRole('USER')")
+    @GetMapping
+    public String Insert()
+    {
+    	ch.insertdata();
+    	return "Data stored successfully";
+    }
 @GetMapping(value="/Welcome")
 public String getwelcome()
 {
