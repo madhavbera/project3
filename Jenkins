@@ -18,7 +18,7 @@ pipeline {
 
         stage('Build JAR') {
             steps {
-                dir('simple') {
+                dir('libaray.management.app') {
                     bat 'mvn clean package -DskipTests'
                 }
             }
@@ -26,7 +26,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                dir('simple') {
+                dir('libaray.management.app') {
                     bat 'docker build -t %IMAGE_NAME% .'
                 }
             }
