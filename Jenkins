@@ -1,0 +1,44 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'mylib-app'
+        CONTAINER_NAME = 'springboot-app'
+
+        PATH = "C:\\Users\\Win11\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    }
+
+    stages {
+        stage('Check Docker') {
+            steps {
+                bat 'where docker'
+                bat 'docker --version'
+            }
+        }
+
+        stage('Build JAR') {
+            steps {
+                dir('simple') {
+                    bat 'mvn clean package -DskipTests'
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dir('simple') {
+                    bat 'docker build -t %IMAGE_NAME% .'
+                }
+            }
+        }
+
+        stage('Run Container') {
+            steps {
+                bat '''
+                    docker rm -f springboot-app 2>nul
+                    docker run -d --name springboot-app -p 9090:8283 mylib-app
+                '''
+            }
+        }
+    }
+}
